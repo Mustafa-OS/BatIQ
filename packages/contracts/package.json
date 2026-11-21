@@ -1,0 +1,14 @@
+{
+  "name": "@batiq/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed API contract for BatIQ, generated from the FastAPI OpenAPI document",
+  "types": "src/index.ts",
+  "main": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o src/schema.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.8.0"
+  }
+}

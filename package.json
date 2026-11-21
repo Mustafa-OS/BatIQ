@@ -1,0 +1,16 @@
+{
+  "name": "batiq",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "contracts": "npm run generate -w @batiq/contracts",
+    "dev:web": "npm run dev -w web",
+    "build:web": "npm run build -w web"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}

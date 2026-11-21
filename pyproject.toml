@@ -1,0 +1,13 @@
+[project]
+name = "batiq-workspace"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["services/analysis", "services/api"]
+
+[tool.pytest.ini_options]
+testpaths = ["services/analysis/tests", "services/api/tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"

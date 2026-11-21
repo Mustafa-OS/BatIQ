@@ -1,0 +1,35 @@
+# Local, single-machine deployment of BatIQ.
+#   docker compose -f infra/docker-compose.yml up --build
+# Then open http://localhost:3100. Data persists in the `batiq-data` volume.
+name: batiq
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      BATIQ_PUBLIC_BASE_URL: http://localhost:8100
+    ports:
+      - "127.0.0.1:8100:8000"
+    volumes:
+      - batiq-data:/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8100
+    ports:
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  batiq-data:

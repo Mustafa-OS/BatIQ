@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "batiq-api",
+      "runtimeExecutable": ".venv/bin/uvicorn",
+      "runtimeArgs": ["batiq_api.main:app", "--host", "127.0.0.1", "--port", "8100"],
+      "port": 8100
+    },
+    {
+      "name": "batiq-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "web"],
+      "port": 3100
+    }
+  ]
+}

@@ -1,0 +1,715 @@
+@import "tailwindcss";
+
+/*
+ * BatIQ design tokens: "the lab notebook".
+ * Warm paper by day and blue-black ink by night. Two colours carry meaning and they are the
+ * coil itself: ultramarine for the shoulders, the main action and what the system measured;
+ * vermilion for the hips, the X-factor wedge and the decisive moment (impact). Footage gets
+ * an ice-blue trace for joints and paths. Light and dark are each *selected* values; the
+ * theme follows the OS unless the viewer picks one (data-theme on <html>).
+ */
+:root {
+  color-scheme: light;
+  /* "Paper": warm newsprint, ink type, white-ish panels. */
+  --bg: #f2eee4;
+  --bg-elev: #fbf9f4;
+  --bg-elev-2: #e9e4d8;
+  --bg-sunken: #e4dece;
+  --line: rgba(28, 24, 16, 0.12);
+  --line-strong: rgba(28, 24, 16, 0.26);
+  --fg: #17150f;
+  --fg-2: #4b473f;
+  --fg-3: #6c675e;
+  /* ultramarine: the main action, links, what the system measured, the shoulders line */
+  --accent: #2b3fd0;
+  --accent-ink: #ffffff;
+  --accent-fg: #2437c0;
+  --accent-soft: rgba(43, 63, 208, 0.09);
+  /* vermilion "coil": the hips line, the X-factor wedge, the decisive moment (impact), rejected clips */
+  --coil: #b8400c;
+  --coil-soft: rgba(201, 72, 14, 0.1);
+  --hips: #d4500f;
+  --shoulders: #2b3fd0;
+  --note: #8a5a00;
+  --note-soft: rgba(201, 133, 0, 0.13);
+  --info: #1d6b74;
+  --info-soft: rgba(29, 107, 116, 0.1);
+  --danger: #b3261e;
+  --danger-soft: rgba(179, 38, 30, 0.09);
+  --stage: #0e0d0b;
+  --stage-fg: #f3efe6;
+  /* video and lab graphics on dark footage: ice blue trace, with --coil-bright for the hips and impact */
+  --trace: #a9b8ff;
+  --trace-ink: #0a0f2e;
+  --coil-bright: #ff7a45;
+  /* charts (validated with the dataviz palette check against the panel surface) */
+  --chart-surface: #fbf9f4;
+  --chart-grid: #e6e0d3;
+  --chart-axis: #c3bba9;
+  --series-1: #2f4fe0;
+  --series-2: #e0531c;
+  --series-1-wash: rgba(47, 79, 224, 0.1);
+  --skel-left-text: #2c5fc0;
+  --skel-right-text: #a35a0c;
+  --shadow: 0 0 0 0 transparent;
+  --shadow-float: 0 1px 0 rgba(28, 24, 16, 0.06), 0 18px 36px -18px rgba(28, 24, 16, 0.35);
+  --edge: inset 0 0 0 0 transparent;
+  --glass: rgba(242, 238, 228, 0.88);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    /* "Ink": blue-black, paper-white type. */
+    --bg: #0b0d14;
+    --bg-elev: #12151e;
+    --bg-elev-2: #1a1e2a;
+    --bg-sunken: #07080d;
+    --line: rgba(232, 228, 216, 0.09);
+    --line-strong: rgba(232, 228, 216, 0.19);
+    --fg: #efebe2;
+    --fg-2: #b5b1a8;
+    --fg-3: #8a8882;
+    --accent: #8093ff;
+    --accent-ink: #0a0c1e;
+    --accent-fg: #9aa8ff;
+    --accent-soft: rgba(128, 147, 255, 0.13);
+    --coil: #ff7a45;
+    --coil-soft: rgba(255, 122, 69, 0.13);
+    --hips: #ff7a45;
+    --shoulders: #8b9bff;
+    --note: #f2b84b;
+    --note-soft: rgba(242, 184, 75, 0.12);
+    --info: #7fc8d0;
+    --info-soft: rgba(127, 200, 208, 0.12);
+    --danger: #ff8a7a;
+    --danger-soft: rgba(255, 138, 122, 0.1);
+    --stage: #05060a;
+    --stage-fg: #f3efe6;
+    --trace: #a9b8ff;
+    --trace-ink: #0a0f2e;
+    --coil-bright: #ff7a45;
+    --chart-surface: #12151e;
+    --chart-grid: #1f2430;
+    --chart-axis: #394050;
+    --series-1: #5a77f2;
+    --series-2: #ec5f26;
+    --series-1-wash: rgba(90, 119, 242, 0.13);
+    --skel-left-text: #8fb4ff;
+    --skel-right-text: #ffb35c;
+    --shadow: 0 0 0 0 transparent;
+    --shadow-float: 0 1px 0 rgba(0, 0, 0, 0.4), 0 20px 40px -18px rgba(0, 0, 0, 0.9);
+    --edge: inset 0 0 0 0 transparent;
+    --glass: rgba(11, 13, 20, 0.86);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* "Ink": blue-black, paper-white type. */
+  --bg: #0b0d14;
+  --bg-elev: #12151e;
+  --bg-elev-2: #1a1e2a;
+  --bg-sunken: #07080d;
+  --line: rgba(232, 228, 216, 0.09);
+  --line-strong: rgba(232, 228, 216, 0.19);
+  --fg: #efebe2;
+  --fg-2: #b5b1a8;
+  --fg-3: #8a8882;
+  --accent: #8093ff;
+  --accent-ink: #0a0c1e;
+  --accent-fg: #9aa8ff;
+  --accent-soft: rgba(128, 147, 255, 0.13);
+  --coil: #ff7a45;
+  --coil-soft: rgba(255, 122, 69, 0.13);
+  --hips: #ff7a45;
+  --shoulders: #8b9bff;
+  --note: #f2b84b;
+  --note-soft: rgba(242, 184, 75, 0.12);
+  --info: #7fc8d0;
+  --info-soft: rgba(127, 200, 208, 0.12);
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.1);
+  --stage: #05060a;
+  --stage-fg: #f3efe6;
+  --trace: #a9b8ff;
+  --trace-ink: #0a0f2e;
+  --coil-bright: #ff7a45;
+  --chart-surface: #12151e;
+  --chart-grid: #1f2430;
+  --chart-axis: #394050;
+  --series-1: #5a77f2;
+  --series-2: #ec5f26;
+  --series-1-wash: rgba(90, 119, 242, 0.13);
+  --skel-left-text: #8fb4ff;
+  --skel-right-text: #ffb35c;
+  --shadow: 0 0 0 0 transparent;
+  --shadow-float: 0 1px 0 rgba(0, 0, 0, 0.4), 0 20px 40px -18px rgba(0, 0, 0, 0.9);
+  --edge: inset 0 0 0 0 transparent;
+  --glass: rgba(11, 13, 20, 0.86);
+}
+
+/* Print-square corners everywhere: a lab sheet, not an app template. */
+@theme {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-elev-2: var(--bg-elev-2);
+  --color-sunken: var(--bg-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-coil: var(--coil);
+  --color-coil-soft: var(--coil-soft);
+  --color-hips: var(--hips);
+  --color-shoulders: var(--shoulders);
+  --color-note: var(--note);
+  --color-note-soft: var(--note-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-stage: var(--stage);
+  --color-stage-fg: var(--stage-fg);
+  --color-trace: var(--trace);
+  --color-trace-ink: var(--trace-ink);
+  --color-coil-bright: var(--coil-bright);
+  --color-glass: var(--glass);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --shadow-card: var(--shadow);
+  --shadow-float: var(--shadow-float);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    /* an app, not a document: no pull-to-refresh or page rubber-band behind the tab bar */
+    overscroll-behavior: none;
+  }
+  /* taps fire at once (no double-tap-zoom wait) */
+  a,
+  button,
+  summary,
+  label,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+  /* long-press on a control shouldn't select its label or pop the link callout */
+  button,
+  summary,
+  [role="button"],
+  [role="tab"],
+  .tab {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* iOS zooms into inputs under 16px and never zooms back out */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    caret-color: var(--accent-fg);
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-fg);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="range"] {
+    accent-color: var(--accent-fg);
+  }
+  dialog::backdrop {
+    background: rgba(8, 9, 14, 0.72);
+    backdrop-filter: blur(6px);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  html {
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border-color: var(--line);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Magazine numerals: the one number a card exists to show, set in the display serif with
+     lining figures. Add .tabular where the number ticks. */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+    font-optical-sizing: auto;
+  }
+  .display-tight {
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  /* Full-bleed band inside the centred main column. */
+  .bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  /* A rule across the top of a section, as in a printed journal. */
+  .rule-top {
+    border-top: 1px solid var(--fg);
+  }
+  /* Pressable feedback (buttons, cards that act like buttons). */
+  .press {
+    transition: transform 140ms var(--ease-out);
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  /* dock items give on press, like a native tab */
+  .tab .tab-icon {
+    transition: transform 140ms var(--ease-out);
+  }
+  .tab:active .tab-icon {
+    transform: scale(0.9);
+  }
+  .h-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.96;
+    font-size: clamp(48px, 7.2vw, 96px);
+    font-optical-sizing: auto;
+  }
+  .h-page {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    font-size: clamp(32px, 4vw, 48px);
+    font-optical-sizing: auto;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+    font-size: 24px;
+  }
+  .label-caps {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .edge {
+    box-shadow: var(--edge);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal (see components/ui/Reveal.tsx). Content is visible without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 700ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+.js [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms var(--ease-in-out) var(--reveal-delay, 0ms);
+}
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal="clip"][data-shown] {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Headline lines rise out of a mask on first paint. */
+@keyframes bq-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.rise-line > span {
+  display: block;
+  animation: bq-rise 900ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes bq-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: bq-fade-in 700ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Modal: rises and settles from the centre; exits faster than it enters. */
+dialog[open]:not(.bq-dialog) {
+  animation: bq-dialog-in 260ms var(--ease-out);
+}
+dialog[open]:not(.bq-dialog)::backdrop {
+  animation: bq-fade-in 220ms ease;
+}
+@keyframes bq-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Lower-third wipe on the video stage. */
+.wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 260ms var(--ease-out);
+}
+.wipe[data-on] {
+  clip-path: inset(0 0 0 0);
+  transition-duration: 420ms;
+}
+
+/* Live dot. */
+@keyframes bq-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.live-dot {
+  animation: bq-live 1.4s ease-in-out infinite;
+}
+
+/* Indeterminate progress shimmer — disabled for reduced motion. */
+@keyframes bq-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.bq-indeterminate {
+  animation: bq-indeterminate 1.4s var(--ease-in-out) infinite;
+}
+@keyframes bq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bq-fade-up {
+  animation: bq-fade-up 500ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes bq-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.bq-pulse {
+  animation: bq-pulse 1.6s ease-in-out infinite;
+}
+
+
+/* Theme-matched images (tour screenshots): one <img> per theme. */
+.on-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .on-dark {
+    display: block;
+  }
+  :root:where(:not([data-theme="light"])) .on-light {
+    display: none;
+  }
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+
+/*
+ * Scroll-linked, on the compositor; browsers without scroll timelines keep the static
+ * composition. The hero copy lifts and thins as it leaves; the closing protractor turns
+ * while its band crosses the screen.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-lift {
+      animation: bq-hero-lift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .ring-turn {
+      animation: bq-ring-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes bq-hero-lift {
+  to {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+@keyframes bq-ring-turn {
+  from {
+    transform: rotate(-28deg) scale(0.9);
+  }
+  to {
+    transform: rotate(22deg) scale(1.05);
+  }
+}
+
+/* Angle matrix: marks land column by column once the table is in view. */
+.js .matrix .matrix-mark {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 300ms var(--ease-out) var(--d, 0ms),
+    transform 400ms var(--ease-out) var(--d, 0ms);
+}
+.js .matrix[data-shown] .matrix-mark {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * A light that follows the pointer across a button (home page CTAs). HomeMotion writes
+ * --mx/--my on the button; the glow sits between its fill and its label, and a brighter
+ * 1px rim catches the light on the edge nearest the pointer.
+ */
+.specular {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.specular::before,
+.specular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.specular::before {
+  background: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.3), transparent 62%);
+}
+.specular::after {
+  padding: 1px;
+  background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.8), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .specular:hover::before,
+  .specular:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Lenis (home page, wheel and trackpad only) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Reduced motion: no movement; short fades only. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal="clip"],
+  .js .matrix .matrix-mark {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bq-meter-fill {
+    background: Highlight !important;
+  }
+}
+
+/* ---------- Dialogs: a centred card on wide screens, a bottom sheet on phones ---------- */
+dialog.bq-dialog[open] {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 380ms var(--ease-drawer);
+}
+@starting-style {
+  dialog.bq-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+dialog.bq-dialog[open]::backdrop {
+  transition: background-color 240ms var(--ease-out);
+}
+@starting-style {
+  dialog.bq-dialog[open]::backdrop {
+    background-color: transparent;
+  }
+}
+@media (max-width: 639px) {
+  dialog.bq-dialog {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @starting-style {
+    dialog.bq-dialog[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.bq-dialog[open] {
+    transition: opacity 120ms linear;
+    transform: none;
+  }
+}
+
+/* ---------- Inside BatIQ tour ---------- */
+/* The live phone's page scrolls down and back on its own, like someone reading it. */
+@keyframes tour-pan {
+  0%,
+  12% {
+    transform: translate3d(0, 0, 0);
+  }
+  88%,
+  100% {
+    transform: translate3d(0, var(--pan), 0);
+  }
+}
+.tour-pan[data-live] {
+  animation: tour-pan 11s var(--ease-in-out) 500ms infinite alternate both;
+}
+/* Broadcast captions slide in from the left, one after another. */
+@keyframes tour-tag-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+.tour-tag {
+  animation: tour-tag-in 520ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}

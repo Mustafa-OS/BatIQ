@@ -1,0 +1,59 @@
+{
+  "library_version": "batting-starter-2026-11",
+  "source": "BatIQ starter drill library for power hitting. Cues follow what differed between harder and softer hitters in Loughborough's lab studies (Peploe 2019; McErlain-Naylor 2021); the drills themselves are practitioner methods and have not been tested in a cricket training study or reviewed by a qualified coach yet.",
+  "drills": [
+    {
+      "id": "bat-hips-lead-shadow",
+      "name": "Hips lead, shoulders wait",
+      "action": "batting",
+      "purpose": "Feel the front hip start toward the bowler while the chest stays side-on as the bat reaches the top.",
+      "setup": "Open space, a bat, no ball. Film from behind the bowler's end if you can.",
+      "steps": [
+        "Take your stance and lift the bat slowly to the top of the backlift.",
+        "Pause. Start the front hip turning toward the bowler a few degrees while the chest and front shoulder stay pointing down the pitch.",
+        "Hold for a second, then swing through slowly. Repeat at half speed, then at match speed."
+      ],
+      "dosage": "3 sets of 6 shadow swings, slow to full speed.",
+      "safety_note": "Small turns only. Don't force a bigger twist than feels easy, and stop if your back hurts.",
+      "targets": [
+        "x_factor_top",
+        "x_factor_max"
+      ]
+    },
+    {
+      "id": "bat-separation-screen",
+      "name": "Separation screen (hips vs chest)",
+      "action": "batting",
+      "purpose": "Find out whether a small separation comes from mobility or from control, before trying to change it.",
+      "setup": "Stand in your batting stance with the bat across your chest, arms folded over it. A partner helps.",
+      "steps": [
+        "Keep the chest still and turn only the hips toward the bowler and back, 5 times.",
+        "Keep the hips still and turn only the chest away from the bowler and back, 5 times.",
+        "If either is hard, try again while a partner steadies the part that should stay still. Easier with help suggests control; still hard suggests mobility. Take the result to your coach."
+      ],
+      "dosage": "1 round of 5 each way, as a check rather than a workout.",
+      "safety_note": "Gentle range only. If turning hurts, stop and speak to a physiotherapist.",
+      "targets": [
+        "x_factor_top",
+        "x_factor_max"
+      ]
+    },
+    {
+      "id": "bat-rotational-throws",
+      "name": "Side-on medicine-ball throws",
+      "action": "batting",
+      "purpose": "Practise unwinding hips then shoulders fully through the target, so the separation is used up by release.",
+      "setup": "A 2–3 kg medicine ball and a solid wall, standing side-on about 2 m away.",
+      "steps": [
+        "Hold the ball at your back hip in a batting stance.",
+        "Let the front hip start first, then let the chest and arms follow and throw the ball hard into the wall.",
+        "Finish facing the wall with your chest square to it."
+      ],
+      "dosage": "3 sets of 6 throws each side, full rest between sets.",
+      "safety_note": "Warm up first and build up the effort over a few sessions. Stop if your back hurts.",
+      "targets": [
+        "x_factor_release"
+      ]
+    }
+  ]
+}
